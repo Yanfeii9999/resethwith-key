@@ -18,9 +18,10 @@
 <body>
 <div class="card">
   <h2>🔄 Reset Thiết Bị (14 ngày / lần)</h2>
-  <p>Nhập License Key đang dùng và Key Reset (dùng 1 lần) để mở khóa sang máy mới.</p>
-  <input id="licKey" placeholder="License Key (MGH-PERM-... hoặc MGH-1M-...)" />
-  <input id="rstKey" placeholder="Key Reset (MGH-RESET-...)" />
+  <p>Nhập Mã máy (HWID), License Key và Key Reset (dùng 1 lần) để chuyển thiết bị.</p>
+  <input id="newHwid" placeholder="1. Nhập Mã máy (HWID)" />
+  <input id="licKey" placeholder="2. Nhập Key đã cấp (MGH-PERM-... hoặc MGH-1M-...)" />
+  <input id="rstKey" placeholder="3. Nhập Key Reset (MGH-RESET-...)" />
   <button onclick="doReset()">🔄 Xác nhận Reset Thiết Bị</button>
   <div id="msg"></div>
 </div>
@@ -34,6 +35,7 @@ async function doReset() {
       method: "POST",
       body: JSON.stringify({
         action: "reset_hwid",
+        newHwid: document.getElementById("newHwid").value.trim().toUpperCase(),
         licenseKey: document.getElementById("licKey").value.trim().toUpperCase(),
         resetKey: document.getElementById("rstKey").value.trim().toUpperCase()
       })
